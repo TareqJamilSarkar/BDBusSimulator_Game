@@ -42,9 +42,10 @@ export default function App() {
     }
   }, [screen]);
 
-  // ৩. বাস হেলথ জিরো হয়ে গেলে অটোমেটিক গেম ওভার স্ক্রিন চলে আসবে
+  // ৩. বাস হেলথ জিরো হয়ে গেলে অটোমেটিক গেম ওভার স্ক্রিন ও হেল্পারের ভয়েস চলে আসবে
   useEffect(() => {
     if (busHealth <= 0 && screen === 'playing') {
+      soundManager.playHelperVoice('game_over', 'danger', true);
       setScreen('gameover');
     }
   }, [busHealth, screen, setScreen]);

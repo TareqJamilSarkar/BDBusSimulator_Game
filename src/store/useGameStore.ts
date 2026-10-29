@@ -55,38 +55,38 @@ export const KACHAL_SCENARIOS: KachalEvent[] = [
   {
     id: 'half_pass',
     passengerType: '🧑‍🎓 কলেজ স্টুডেন্ট',
-    complaint: '“মামা আমি স্টুডেন্ট, হাফ ভাড়া লন! আইডি কার্ড বাসায় ভুইলা রাইখা আসছি!”',
+    complaint: '“মামা আমি স্টুডেন্ট, হাফ ভাড়া লন! আইডি কার্ডটা বাসায় ভুইলা রাইখা আইছি!”',
     optionAText: 'হাফ ভাড়া নিন (+১০৳, দ্রুত যান)',
     optionATaka: 10,
     optionBText: 'তর্ক করুন (+৩০৳, ৫ সে. বাস স্লো)',
     optionBTaka: 30,
     optionBPenaltySec: 5,
-    helperReplyA: 'আচ্ছা যান মিয়া! কালকে থেইকা আইডি কার্ড গলায় ঝুলায়া আনবেন!',
-    helperReplyB: 'আইডি কার্ড ছাড়া কিসের স্টুডেন্ট?! ওস্তাদ গাড়ি স্লো করেন, ভাড়া আদায় করতাছি!',
+    helperReplyA: 'আচ্ছা যান মিয়া, মাফ কইরা দিলাম! সামনে নামার সময় লজেন্স ধরায়া দিমুনে, হান্দান ভিতরে!',
+    helperReplyB: 'ওই মিয়া! আইডি কার্ড ছাড়া কিসের স্টুডেন্ট?! তেলের দাম বাড়ছে জানেন না? পুরা ভাড়া দিয়া নামেন!',
   },
   {
     id: 'bhangti_nai',
     passengerType: '🧔 মুরুব্বি যাত্রী',
-    complaint: '“ভাতিজা, ২৫ টাকার ভাড়ায় ১০০০ টাকার কড়কড়ে নোট দিছি! ভাঙতি দাও!”',
+    complaint: '“ভাতিজা, ২০ টেহার ভাড়ায় ১০০০ টেহার কড়কড়ে নোট দিছি! তাড়াতাড়ি ভাংতি দাও!”',
     optionAText: 'ভাড়া মাফ করুন (০৳, সময় বাঁচান)',
     optionATaka: 0,
-    optionBText: 'ভাঙতি খুঁজুন (+৪০৳, ৪ সে. বাস স্লো)',
+    optionBText: 'ভাংতি খুঁজুন (+৪০৳, ৪ সে. বাস স্লো)',
     optionBTaka: 40,
     optionBPenaltySec: 4,
-    helperReplyA: 'সাত সকালে ১০০০ টাকার নোট! যান চাচা, আজকে ফ্রি চড়েন!',
-    helperReplyB: 'ওস্তাদ আস্তে টানেন! সারা বাসের মানুষের পকেট খুঁইজা ১০০০ টাকার ভাঙতি মিলাইতাছি!',
+    helperReplyA: 'সাত সকালে হাজার টেহার নোট! আচ্ছা যান চাচা, সামনে নামার সময় লজেন্স ধরায়া দিমুনে!',
+    helperReplyB: 'ওস্তাদ আস্তে টানেন! সারা বাসের মানুষের পকেট খুঁইজা চাচার হাজার টেহার ভাংতি মিলাইতাছি!',
   },
   {
     id: 'rumal_seat',
     passengerType: '😠 দুই ক্ষ্যাপা যাত্রী',
-    complaint: '“জানালা দিয়া রুমাল ফালায়া সিট ধরছি আমি, আর উনি আইসা বইসা পড়ছে!”',
+    complaint: '“জানালা দিয়া রুমাল ফালায়া সিট ধরছি আমি, আর এই মিয়া উড়াল দিয়া আইসা বইসা পড়ছে!”',
     optionAText: 'ধমক দিয়ে বসান (+১৫৳, দ্রুত যান)',
     optionATaka: 15,
     optionBText: 'দুইজনের ভাড়াই ডাবল (+৫০৳, ৬ সে. স্লো)',
     optionBTaka: 50,
     optionBPenaltySec: 6,
-    helperReplyA: 'এই মিয়া চুপচাপ চাপায়া বসেন! রুমালের কোনো সিট নাই!',
-    helperReplyB: 'ওস্তাদ ব্রেক ধরেন! দুইজনরে এক সিটে বসায়া ডাবল ভাড়া কাটতাছি!',
+    helperReplyA: 'এই মিয়া চুপচাপ চাইপা বসেন! লোকাল বাসে আবার রুমালের কিসের সিট?! হান্দান ভিতরে!',
+    helperReplyB: 'ওস্তাদ ব্রেক ধরেন! দুইজনরে এক সিটে বসায়া ডাবল ভাড়া কাটতাছি, পুরা ভাড়া দিয়া নামবেন!',
   },
 ];
 
@@ -163,18 +163,19 @@ export const useGameStore = create<GameState>((set) => ({
   kachalPenaltyTimer: 0,
   busSkin: 'মায়ের দোয়া পরিবহন',
   upgradeLevel: { engine: 1, brakes: 1, horn: 1 },
-  helperDialogue: 'ওস্তাদ, বিসমিল্লাহ বইলা টান দেন! সামনে কাজীপাড়া স্টপেজ!',
+  helperDialogue: 'ওস্তাদ, বিসমিল্লাহ কইয়া টান দেন! রাস্তা পুরা পরিষ্কার, আজকে উড়াধুড়া ক্ষ্যাপ মারমু!',
   helperAlertLevel: 'normal',
 
   setScreen: (screen) => set({ screen }),
 
   setRoute: (routeId) =>
-    set((state) => {
+    set(() => {
       const route = GAME_ROUTES[routeId] || GAME_ROUTES.mirpur_farmgate;
+      soundManager.playHelperVoice('start_trip', 'normal', true);
       return {
         currentRoute: route,
         stopIndex: 0,
-        helperDialogue: `ওস্তাদ, বিসমিল্লাহ বইলা টান দেন! সামনে ${route.stops[0]} স্টপেজ!`,
+        helperDialogue: `ওস্তাদ, বিসমিল্লাহ কইয়া টান দেন! সামনে ${route.stops[0]} স্টপেজ, আজকে উড়াধুড়া ক্ষ্যাপ মারমু!`,
         helperAlertLevel: 'normal',
       };
     }),
@@ -185,11 +186,12 @@ export const useGameStore = create<GameState>((set) => ({
     set((state) => {
       const nextOpen = !state.isDoorOpen;
       soundManager.playSfx('gate_slap');
+      soundManager.playHelperVoice(nextOpen ? 'door_open' : 'door_close', 'normal', true);
       return {
         isDoorOpen: nextOpen,
         helperDialogue: nextOpen
-          ? 'ওস্তাদ গেট খুলছি! যাত্রী নামবো-উঠবো!'
-          : 'ঠাস! ঠাস! গেট লক ওস্তাদ, টান দেন!',
+          ? 'ওস্তাদ গেট খুলছি! এই নামবে নামবে, বাম পা দিয়া তাড়াতাড়ি নামেন মামা!'
+          : 'ঠাস! ঠাস! গেট লক ওস্তাদ! লাগে নাই, লাগে নাই, বরাবর কাইট্টা হান্দান!',
         helperAlertLevel: 'normal',
       };
     }),
@@ -205,9 +207,9 @@ export const useGameStore = create<GameState>((set) => ({
 
   triggerHorn: () => {
     soundManager.playSfx('hydraulic_horn');
-    soundManager.playHelperVoice('horn_scold', 'warning');
+    soundManager.playHelperVoice('horn_scold', 'warning', true);
     set({
-      helperDialogue: 'পো-পো!! ওই মিয়া রাস্তার মাঝখানে রিকশা ঘুরান কেন?!',
+      helperDialogue: 'পো-পো!! ওই মিয়া! চউখ কি পকেটে রাইখা রিকশা চালান নি?! রাস্তার মাঝখানে ঘুরান ক্যান, সাইড লন!',
       helperAlertLevel: 'warning',
     });
   },
@@ -235,7 +237,7 @@ export const useGameStore = create<GameState>((set) => ({
       ) {
         const randomIndex = Math.floor(Math.random() * KACHAL_SCENARIOS.length);
         triggeredKachal = KACHAL_SCENARIOS[randomIndex];
-        soundManager.playHelperVoice('kachal_alert', 'warning');
+        soundManager.playHelperVoice('kachal_alert', 'warning', true);
       }
 
       return {
@@ -266,6 +268,7 @@ export const useGameStore = create<GameState>((set) => ({
 
       if (choice === 'A') {
         // আপস করলে টাকা কম, কিন্তু বাস ফুল স্পিডে চলবে
+        soundManager.playHelperVoice('kachal_settle', 'normal', true);
         return {
           taka: state.taka + kachal.optionATaka,
           helperDialogue: kachal.helperReplyA,
@@ -274,7 +277,7 @@ export const useGameStore = create<GameState>((set) => ({
         };
       } else {
         // তর্ক করলে টাকা বেশি, কিন্তু নির্দিষ্ট সেকেন্ডের জন্য বাস স্লো হয়ে যাবে!
-        soundManager.playHelperVoice('kachal_argue', 'danger');
+        soundManager.playHelperVoice('kachal_argue', 'danger', true);
         return {
           taka: state.taka + kachal.optionBTaka,
           kachalPenaltyTimer: kachal.optionBPenaltySec,
@@ -295,7 +298,7 @@ export const useGameStore = create<GameState>((set) => ({
 
   hitObstacle: (penaltyTaka, damage, msg, audioKey) =>
     set((state) => {
-      soundManager.playHelperVoice(audioKey, 'danger');
+      soundManager.playHelperVoice(audioKey, 'danger', true);
       const nextHealth = Math.max(0, state.busHealth - damage);
       return {
         taka: Math.max(0, state.taka - penaltyTaka),
@@ -330,25 +333,28 @@ export const useGameStore = create<GameState>((set) => ({
     }),
 
   restartGame: () =>
-    set((state) => ({
-      screen: 'playing',
-      steering: 0,
-      isBraking: false,
-      taka: Math.max(50, state.taka),
-      busHealth: 100,
-      passengers: 8,
-      stopIndex: 0,
-      stopDistance: 130,
-      waitingPassengers: 6,
-      isBoarding: false,
-      activeKachal: null,
-      kachalPenaltyTimer: 0,
-      helperDialogue: `ওস্তাদ, বিসমিল্লাহ বইলা টান দেন! সামনে ${state.currentRoute.stops[0]} স্টপেজ!`,
-      helperAlertLevel: 'normal',
-    })),
+    set((state) => {
+      soundManager.playHelperVoice('start_trip', 'normal', true);
+      return {
+        screen: 'playing',
+        steering: 0,
+        isBraking: false,
+        taka: Math.max(50, state.taka),
+        busHealth: 100,
+        passengers: 8,
+        stopIndex: 0,
+        stopDistance: 130,
+        waitingPassengers: 6,
+        isBoarding: false,
+        activeKachal: null,
+        kachalPenaltyTimer: 0,
+        helperDialogue: `ওস্তাদ, বিসমিল্লাহ কইয়া টান দেন! সামনে ${state.currentRoute.stops[0]} স্টপেজ, আজকে উড়াধুড়া ক্ষ্যাপ মারমু!`,
+        helperAlertLevel: 'normal',
+      };
+    }),
 
   resetGame: () =>
-    set((state) => ({
+    set(() => ({
       speed: 12,
       steering: 0,
       isBraking: false,
@@ -358,8 +364,7 @@ export const useGameStore = create<GameState>((set) => ({
       stopIndex: 0,
       activeKachal: null,
       kachalPenaltyTimer: 0,
-      helperDialogue: 'ওস্তাদ আবার টান দেন! এইবার রিকশা দেখলে হর্ন দিবেন!',
+      helperDialogue: 'ওস্তাদ আবার টান দেন! এইবার তেলাপোকা আর রিকশা দেখলে হর্ন মারবেন!',
       helperAlertLevel: 'normal',
     })),
 }));
-

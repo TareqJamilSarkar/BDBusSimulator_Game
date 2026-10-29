@@ -266,7 +266,7 @@ export const GameScene = () => {
       boardingTimer.current += delta;
 
       setHelperMsg(
-        `এই ${currentStopName}! জলদি ওঠেন মামা, পেছনে পুরা ফাঁকা!`,
+        `এই ${currentStopName}! যাইবেন কেডা উড়াল দিয়া ওঠেন মামা! পিছে গদির সিট খালি!`,
         'normal',
         'boarding_now'
       );
@@ -286,7 +286,7 @@ export const GameScene = () => {
         !rivalStoleThisStop.current
       ) {
         setHelperMsg(
-          'ওস্তাদ স্টপেজ ফালায়া কই যান?! ব্রেক ফেল করছেন নাকি?!',
+          'আরে ওস্তাদ! স্টপেজ ফালায়া কই উড়াল দিলেন?! ব্রেক ফেল করছেন নাকি মিয়া?!',
           'danger',
           'missed_stoppage'
         );
@@ -326,14 +326,14 @@ export const GameScene = () => {
           hitObstacle(
             150,
             15,
-            'ওই মিয়া রিকশায় গুঁতা মারলেন কেন?! রিকশাওয়ালা তো চড়াও হইছে!',
+            'ওই মিয়া! রিকশায় গুঁতা মারলেন ক্যান?! রিকশাওয়ালা তো লুঙ্গি কাছা মাইরা চড়াও হইছে!',
             'rickshaw_hit'
           );
         } else {
           hitObstacle(
             300,
             25,
-            'ওস্তাদ লাল বাসের সাথে কাইন্দা দিলেন! সার্জেন্টে কেস দিয়া দিবো!',
+            'হায় হায় ওস্তাদ! লাল বাসেরে ডলা দিছেন, সামনে সার্জেন্ট কাগজ আটকাইয়া পাঁচশো টেহার কেস মাইরা দিছে!',
             'police_fine'
           );
         }
@@ -353,7 +353,7 @@ export const GameScene = () => {
         rivalStoleThisStop.current = true;
         waitingCountRef.current = Math.max(0, waitingCountRef.current - 4);
         setHelperMsg(
-          'ধুরু ওস্তাদ! লাল বাসটা আগে গিয়া সব ক্ষ্যাপ মাইরা দিলো!',
+          'ধুরু ওস্তাদ! লাল বাসটা আগে গিয়া আমাগো সবগুলা ক্ষ্যাপ মাইরা নিয়া গেলো গা!',
           'danger',
           'rival_stole'
         );
@@ -384,7 +384,7 @@ export const GameScene = () => {
 
     if (stoppageZ.current > -48 && stoppageZ.current < -6 && waitingCountRef.current > 0) {
       setHelperMsg(
-        `ওস্তাদ সামনে ${currentStopName} স্টপেজ! বামে চাপায়া ব্রেক ধরেন!`,
+        `ওস্তাদ সামনে ${currentStopName} স্টপেজ! ক্ষ্যাপ দাঁড়ায়া আছে, বামে চাইপা আস্তে ব্রেক ধরেন!`,
         'warning',
         'stoppage_ahead'
       );
@@ -394,34 +394,34 @@ export const GameScene = () => {
 
       if (minDistanceZ < 6 && Math.abs(lateralDiff) < 1.6) {
         setHelperMsg(
-          'ঠাস! ঠাস! ওস্তাদ ব্রেক ধরেন! রিকশা মাইরা দিলেন তো!',
+          'ঠাস! ঠাস! ওস্তাদ ব্রেক ধরেন, ব্রেক ধরেন! আরে রিকশাডারে মাইরা দিলেন তো, চ্যাপ্টা হইয়া যাইবো!',
           'danger',
           'brake_danger'
         );
       } else if (lateralDiff < -0.5) {
         setHelperMsg(
           threat.type === 'rival_bus'
-            ? 'ওস্তাদ বামে লাল বাস! ওরে সাইড দিয়েন না!'
-            : 'ওস্তাদ বামে রিকশা! ডাইনে চাপায়া টান দেন!',
+            ? 'ওস্তাদ বামে লাল বাস! ওই রংবাজটারে এক ইঞ্চিও সাইড দিয়েন না, বামে চাইপা রাখেন!'
+            : 'ওস্তাদ বামে তেলাপোকা! রিকশাডারে চাপা দিয়েন না, ডাইনে চাইপা কাইট্টা টান দেন!',
           'warning',
           threat.type === 'rival_bus' ? 'bame_lal_bus' : 'bame_rickshaw'
         );
       } else if (lateralDiff > 0.5) {
         setHelperMsg(
-          'ওস্তাদ ডাইনে গাড়ি! বামে জায়গা আছে, চাকা যায়!',
+          'ওস্তাদ ডাইনে প্লাস্টিক! বামে জায়গা আছে, চাকা যায়! বরাবর টানেন ওস্তাদ!',
           'warning',
           'daine_gari'
         );
       } else {
         setHelperMsg(
-          'ওস্তাদ সামনে জ্যাম! ডাইনে-বামে দেইখা ওভারটেক করেন!',
+          'ওস্তাদ সামনে মহা জ্যাম! ডাইনে বামে চিপায় দিয়া কাইট্টা হান্দায়া যান!',
           'warning',
           'samne_jam'
         );
       }
     } else if (distToStop > 25) {
       setHelperMsg(
-        'খালি গাড়ি! ভেতরে পুরা ফাঁকা! ওস্তাদ টান দেন!',
+        'ওস্তাদ বরাবর টান দেন! রাস্তা পুরা ফাঁকা! মামা হান্দাইয়া যান, পিছে গদির সিট খালি!',
         'normal',
         'khali_gari'
       );
