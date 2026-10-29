@@ -40,7 +40,7 @@ export const MainMenu = () => {
         <View style={styles.creditBadge}>
           <Text style={styles.creditLabel}>✨ DEVELOPED & CREATED BY ✨</Text>
           <Text style={styles.creditText}>
-            This game is made by{' '}
+            {/* This game is made by{' '} */}
             <Text style={styles.creditAuthor}>Tareq Jamil Sarkar Samrat</Text>
           </Text>
         </View>
