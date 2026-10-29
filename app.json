@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "Ostad Daine Bame! (ওস্তাদ ডাইনে বামে!)",
+    "slug": "ostad-daine-bame",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.ostad.dainebame"
+    },
+    "android": {
+      "package": "com.ostad.dainebame"
+    },
+    "web": {
+      "bundler": "metro"
+    }
+  }
+}
+
